@@ -97,8 +97,9 @@ const home = `
 <div class="svc" id="svc"><div class="tabs" role="tablist" aria-label="Services" aria-orientation="vertical">${services.map(([k, n], i) => `<button type="button" role="tab" id="t-${k}" aria-controls="p-${k}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${n}</button>`).join('')}</div>
 <div class="panels">${services.map(([k, n, d, l], i) => `<div class="panel${i ? ' off' : ''}" id="p-${k}"><h3><button type="button" class="acc" aria-expanded="${!i}" aria-controls="c-${k}">${n}</button></h3><div class="pbody" id="c-${k}">${panels[k]}<div class="say"><p>${d}</p>${l ? `<a class="go" href="work/${l}.html">See ${by(l).name}</a>` : ''}</div></div></div>`).join('')}</div></div></div></section>
 
-<section id="about" class="light"><div class="in founder"><div><h2>Meet the founder</h2>${photo ? `<div class="portrait">${small('', 'femi', 'Femi Shonde, founder of Wafs Tech', 900, 1125, 'loading="lazy"')}</div>` : ''}<p class="who"><b>Femi Shonde</b>Founder and CEO</p></div>
-<div class="bio"><p class="lead">Femi plans, designs and builds every project himself. You speak directly to the person doing the work, from first call to launch.</p>
+<section id="about" class="light"><div class="in founder${photo ? ' pic' : ''}"><h2>Meet the founder</h2>
+${photo ? `<div class="portrait">${small('', 'femi', 'Femi Shonde, founder of Wafs Tech', 900, 1125, 'loading="lazy"')}</div>` : ''}<div class="bio"><p class="who"><b>Femi Shonde</b>Founder and CEO</p>
+<p class="lead">Femi plans, designs and builds every project himself. You speak directly to the person doing the work, from first call to launch.</p>
 <dl class="facts"><div><dt>Since 2020</dt><dd>Building for clients in Nigeria and the UK</dd></div><div><dt>CAC-registered</dt><dd>Based in Ogun State, Nigeria</dd></div><div><dt>${own} own products</dt><dd>Designed and built in-house</dd></div></dl></div></div></section>
 
 <section id="process" class="light ruled"><div class="in"><h2>How we work</h2>

@@ -70,8 +70,8 @@ ${big.map(p => card(p, p.featured)).join('\n')}
 <ol class="svc">${services.map(([n, d, s], i) => `<li><span class="n">0${i + 1}</span><h3>${n}</h3><div><p>${d}</p>${s ? `<a href="work/${s}.html">See ${by(s).name}</a>` : ''}</div></li>`).join('')}</ol></div></section>
 
 <section id="about" class="founder"><div class="in"><h2>You work with the person who builds it.</h2>
-<div class="cols"><div><p class="lead">Wafs Tech is led by Femi Shonde, the developer who plans, designs and builds your project. You speak to him directly from the first call to launch.</p><p>Nothing gets lost between what you asked for and what gets built, because the person listening is the person writing the code.</p></div>
-<dl><div><dt>Since 2020</dt><dd>Building websites and software for clients</dd></div><div><dt>University of Ilorin</dt><dd>Studied Computer Science Education</dd></div><div><dt>CAC-registered</dt><dd>A registered Nigerian company, based in Ogun State</dd></div></dl></div></div></section>
+<div class="cols"><div><h3>Femi Shonde</h3><p class="role">Founder and CEO, Wafs Tech</p><p class="lead">Femi plans, designs and builds your project himself. You speak to him directly from the first call to launch.</p><p>Nothing gets lost between what you asked for and what gets built, because the person listening is the person writing the code.</p></div>
+<dl><div><dt>Since 2020</dt><dd>Building websites and software for clients</dd></div><div><dt>CAC-registered</dt><dd>A registered Nigerian company, based in Ogun State</dd></div></dl></div></div></section>
 
 <section id="stack" class="light"><div class="in"><div class="head"><h2>What we build with, and why</h2><p>Six tools we use often, and what each one does for your business.</p></div>
 <ul class="stack">${stack.map(([n, d, u]) => `<li><h3>${n}</h3><p>${d}</p><small>Used in ${u}</small></li>`).join('')}</ul></div></section>
@@ -89,7 +89,7 @@ ${big.map(p => card(p, p.featured)).join('\n')}
 <label for="b-text">About the project<textarea id="b-text" placeholder="What it should do, who it is for, and when you need it"></textarea></label>
 <p class="acts"><button class="btn">Open as email</button><button class="btn line" type="button" id="b-copy">Copy brief</button></p><p id="b-note" role="status"></p></form></div></div></section>`;
 
-const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Wafs Tech', url: site.url, ...(email && { email }), telephone: site.tel, description: site.description, founder: { '@type': 'Person', name: 'Femi Shonde', alumniOf: 'University of Ilorin' }, address: { '@type': 'PostalAddress', addressRegion: 'Ogun State', addressCountry: 'NG' }, areaServed: ['Nigeria', 'United Kingdom'] };
+const org = { '@context': 'https://schema.org', '@type': 'ProfessionalService', name: 'Wafs Tech', url: site.url, ...(email && { email }), telephone: site.tel, description: site.description, founder: { '@type': 'Person', name: 'Femi Shonde', jobTitle: 'Founder and CEO' }, address: { '@type': 'PostalAddress', addressRegion: 'Ogun State', addressCountry: 'NG' }, areaServed: ['Nigeria', 'United Kingdom'] };
 
 writeFileSync('index.html', page({ path: '', title: site.title, desc: site.description, body: home, ld: org, search: 'Company website for Wafs Tech, a software studio. A portfolio of real websites and apps in browser and phone frames, with services, the founder, the process and a project brief that opens as an email. Near-black and warm white with electric purple. Also a homepage, agency site or studio portfolio.', tail: '\n' + readFileSync('src/restore.html', 'utf8').trim() }));
 

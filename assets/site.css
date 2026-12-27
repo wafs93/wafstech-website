@@ -114,6 +114,7 @@ nav.open{visibility:visible;opacity:1}nav a:not(.btn){font:500 38px/1.2 Funnel,s
 .founder h2{font-size:clamp(47px,10.4vw,176px);line-height:.93;letter-spacing:-.05em;max-width:none}
 .cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 8%;margin-top:clamp(44px,6vw,96px)}
 .founder p+p{margin-top:18px}
+.founder h3{font-size:clamp(40px,5.2vw,80px);letter-spacing:-.045em;line-height:1}.founder .role{margin-top:12px;font-weight:600;font-size:18px}.founder .role+p{margin-top:30px}
 dl div{padding:18px 0;border-top:1px solid #a980ff}dt{font:500 clamp(23px,2.2vw,32px)/1.2 Funnel,sans-serif;letter-spacing:-.02em}
 @media(max-width:820px){.cols{grid-template-columns:minmax(0,1fr)}}
 

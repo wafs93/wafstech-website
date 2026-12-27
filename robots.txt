@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 Disallow: /api/
-Sitemap: https://wafstech-website.vercel.app/sitemap.xml
+Sitemap: https://www.wafstech.com/sitemap.xml

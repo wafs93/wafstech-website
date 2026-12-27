@@ -1,5 +1,5 @@
 export const site = {
-  url: 'https://wafstech-website.vercel.app',
+  url: 'https://www.wafstech.com',
   email: 'ultrawafs@gmail.com', tel: '+2348076184819', phone: '+234 807 618 4819', place: 'Ogun State, Nigeria',
   title: 'Wafs Tech | Websites, web apps and AI agents',
   description: 'Wafs Tech is a founder-led technology studio in Nigeria. We build websites, online shops, web apps and AI agents for businesses in Nigeria and the UK.',

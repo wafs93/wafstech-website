@@ -4,12 +4,13 @@ export const site = {
   title: 'Wafs Tech | Websites, web apps and AI agents',
   description: 'Wafs Tech is a founder-led technology studio in Nigeria. We build websites, online shops, web apps and AI agents for businesses in Nigeria and the UK.',
 };
+// key, name, what it is, what it does for the client, project to link to
 export const services = [
-  ['Websites', 'Company sites and landing pages, designed from scratch and quick to load on a phone. They help a new customer trust you before the first call.', 'vll-healthcare'],
-  ['Online shops', 'A storefront, a product manager you can update yourself, and card payments through Paystack or Stripe. You can sell without waiting on a developer.', 'shelovediamonds'],
-  ['Web applications', 'Dashboards, customer portals, calculators and subscription products, with accounts and a database behind them. They replace spreadsheets and repeated admin.', 'sunshoos-accounting'],
-  ['AI agents', 'Assistants that answer customers, sort incoming work and handle repeat tasks across your tools. Your team gets time back for the work that needs them.', 'wafstax'],
-  ['Brand design', 'Logos, menus, brochures and rate cards from our design arm, Wafs Design. Your business looks the same everywhere people meet it.', null],
+  ['web', 'Websites', 'Company sites and landing pages, designed from scratch and quick to load on a phone.', 'A new customer trusts you before the first call.', 'vll-healthcare'],
+  ['shop', 'Online shops', 'A storefront, a product manager you update yourself, and card payments through Paystack or Stripe.', 'You sell without waiting on a developer.', 'shelovediamonds'],
+  ['app', 'Web applications', 'Dashboards, customer portals, calculators and subscription products, with accounts and a database behind them.', 'Spreadsheets and repeated admin go away.', 'sunshoos-accounting'],
+  ['ai', 'AI agents', 'Assistants that answer customers, sort incoming work and handle repeat tasks across your tools.', 'Your team gets time back for the work that needs them.', 'wafstax'],
+  ['brand', 'Brand design', 'Logos, menus, brochures and rate cards from our design arm, Wafs Design.', 'Your business looks the same everywhere people meet it.', null],
 ];
 export const stack = [
   ['Next.js', 'Builds fast pages that Google can read, so people can find you.', 'LagosLandCheck, Sabi Detective, NaijaTrack'],

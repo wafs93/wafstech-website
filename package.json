@@ -1,5 +1,0 @@
-{
-  "name": "wafstech-website",
-  "private": true,
-  "scripts": { "build": "node build.mjs" }
-}

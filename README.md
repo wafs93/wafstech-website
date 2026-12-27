@@ -7,4 +7,6 @@ A static site with no dependencies.
 - `assets/`: styles, script, fonts and images.
 - `node build.mjs` writes `index.html`, `work/`, `sitemap.xml` and `robots.txt`.
 
+The built files are committed, so run the build before you push. Vercel serves them as they are.
+
 To change the contact address, edit `src/content.mjs`.

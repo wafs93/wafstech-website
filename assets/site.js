@@ -15,31 +15,24 @@
   addEventListener('keydown', e => { if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menu.focus(); } });
   matchMedia('(min-width:821px)').addEventListener('change', () => setMenu(false));
 
-  /* The lattice: a field of small diamonds lit by a slow violet light. The five large diamonds of the logo show through it. */
-  const MARK = [[12, 14], [38, 14], [25, 40], [64, 14], [51, 40]];
+  /* A quiet field of small diamonds behind the hero, lit by a slow violet light */
   for (const cv of all('canvas[data-lattice]')) {
-    const mode = cv.dataset.lattice, g = cv.getContext('2d'), pts = [];
+    const g = cv.getContext('2d'), pts = [];
     let W = 0, H = 0, on = false, raf = 0, last = 0;
     const size = () => {
-      const d = Math.min(1.5, devicePixelRatio || 1), step = mode === 'mark' ? Math.max(15, cv.clientWidth / 26) : 22;
+      const d = Math.min(1.5, devicePixelRatio || 1), step = 24;
       W = cv.clientWidth; H = cv.clientHeight; cv.width = W * d; cv.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
-      const u = mode === 'mark' ? W * 0.82 / 76 : Math.min(W * 0.27, 470) / 76, ox = mode === 'mark' ? W * 0.09 : W - 76 * u - W * 0.03, oy = mode === 'mark' ? H * 0.2 : 26;
       pts.length = 0;
-      for (let j = 0, y = 0; y < H + step; j++, y += step / 2) for (let x = j % 2 ? step / 2 : 0; x < W + step; x += step) {
-        const i = mode === 'soft' || (mode === 'hero' && W < 821) ? -1 : MARK.findIndex(([a, b]) => Math.abs(x - ox - a * u) + Math.abs(y - oy - b * u) < 11.4 * u);
-        pts.push([x, y, i]);
-      }
+      for (let j = 0, y = 0; y < H + step; j++, y += step / 2) for (let x = j % 2 ? step / 2 : 0; x < W + step; x += step) pts.push([x, y]);
       draw(last);
     };
     const draw = t => {
       last = t;
       g.clearRect(0, 0, W, H);
-      const s = t / 1000, lx = W * (0.62 + 0.3 * Math.sin(s * 0.21)), ly = H * (0.32 + 0.26 * Math.cos(s * 0.27)), R = Math.max(W, H) * (mode === 'mark' ? 0.55 : 0.36), base = mode === 'mark' ? 0.09 : 0.05, r0 = mode === 'mark' ? W / 26 * 0.42 : 4;
-      for (const [x, y, i] of pts) {
-        const d = Math.hypot(x - lx, y - ly) / R, light = d < 1 ? (1 - d) * (1 - d) : 0;
-        const turn = i < 0 ? 0 : 0.5 + 0.5 * Math.sin(s * 0.8 - i * 1.1);
-        const a = base + light * 0.42 + (i < 0 ? 0 : (mode === 'mark' ? 0.42 : 0.1) + turn * (mode === 'mark' ? 0.4 : 0.16)), r = r0 * (i < 0 ? 0.5 + light * 0.5 : 0.85);
-        g.fillStyle = i >= 3 || i < 0 ? `rgba(150,96,255,${a})` : `rgba(226,214,250,${a})`;
+      const s = t / 1000, lx = W * (0.7 + 0.2 * Math.sin(s * 0.21)), ly = H * (0.32 + 0.2 * Math.cos(s * 0.27)), R = Math.max(W, H) * 0.4;
+      for (const [x, y] of pts) {
+        const d = Math.hypot(x - lx, y - ly) / R, light = d < 1 ? (1 - d) * (1 - d) : 0, r = 1.6 + light;
+        g.fillStyle = `rgba(150,96,255,${0.05 + light * 0.3})`;
         g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.fill();
       }
     };
@@ -57,13 +50,13 @@
     let now = 0, run = !still, held = false, seen = true, timer = 0;
     const tick = () => { clearTimeout(timer); const go = run && !held && seen && !document.hidden; hero.classList.toggle('auto', go); if (go) timer = setTimeout(() => show(now + 1), TIME); };
     const show = n => {
-      const was = now; now = (n + btns.length) % btns.length;
-      sets.forEach(s => s.forEach((im, j) => { im.classList.toggle('on', j === now); im.classList.toggle('was', j === was && was !== now); }));
+      now = (n + btns.length) % btns.length;
+      sets.forEach(s => s.forEach((im, j) => { im.classList.toggle('on', j === now); }));
       btns.forEach((b, j) => b.setAttribute('aria-pressed', j === now));
       const b = btns[now];
       for (const a of [stage, $('now')]) a.href = b.dataset.href;
-      stage.setAttribute('aria-label', 'View project: ' + b.textContent);
-      $('now').firstElementChild.textContent = b.textContent;
+      for (const a of [stage, $('now')]) a.setAttribute('aria-label', 'View project: ' + b.textContent);
+      $('now').textContent = b.textContent;
       tick();
     };
     const setRun = v => { run = v; play.classList.toggle('stopped', !v); play.setAttribute('aria-label', v ? 'Pause the slideshow' : 'Play the slideshow'); tick(); };
@@ -85,28 +78,38 @@
     setRun(run);
   }
 
-  /* Services: tabs on wide screens, a plain list on phones */
+  /* Services: tabs on wide screens, an accordion on phones. Both share one open panel. */
   const svc = $('svc');
   if (svc) {
-    const tabs = all('[role=tab]', svc), panels = all('.panel', svc);
-    const pick = (i, focus) => { tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; }); panels.forEach((p, j) => p.classList.toggle('off', j !== i)); if (focus) tabs[i].focus(); };
+    const tabs = all('[role=tab]', svc), panels = all('.panel', svc), accs = all('.acc', svc), wide = matchMedia('(min-width:821px)');
+    let open = 0;
+    const pick = (i, focus) => {
+      open = i;
+      tabs.forEach((t, j) => { t.setAttribute('aria-selected', j === i); t.tabIndex = j === i ? 0 : -1; });
+      panels.forEach((p, j) => { p.classList.toggle('off', j !== i); accs[j].setAttribute('aria-expanded', j === i); });
+      if (focus) tabs[i].focus();
+    };
     tabs.forEach((t, i) => {
       t.addEventListener('click', () => pick(i));
       t.addEventListener('keydown', e => { const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key]; if (to !== undefined) { e.preventDefault(); pick((to + tabs.length) % tabs.length, true); } });
     });
-    const roles = () => { const w = matchMedia('(min-width:821px)').matches; panels.forEach((p, i) => { if (w) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); } else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); } }); };
-    roles(); matchMedia('(min-width:821px)').addEventListener('change', roles);
+    accs.forEach((b, i) => b.addEventListener('click', () => {
+      const y = b.getBoundingClientRect().top;
+      pick(open === i ? -1 : i);
+      scrollBy({ top: b.getBoundingClientRect().top - y, behavior: 'instant' });
+    }));
+    const roles = () => { if (wide.matches && open < 0) pick(0); panels.forEach((p, i) => { if (wide.matches) { p.setAttribute('role', 'tabpanel'); p.setAttribute('aria-labelledby', tabs[i].id); } else { p.removeAttribute('role'); p.removeAttribute('aria-labelledby'); } }); };
+    roles(); wide.addEventListener('change', roles);
   }
 
   /* Portfolio filters. The choice sits in the address, so a filtered view can be shared. */
   const fs = all('.filters button');
   if (fs.length) {
-    const cards = all('.more .proj'), pat = ['a', 'b', 'b', 'a'];
+    const cards = all('.cards .proj');
     const apply = (k, push) => {
       const f = fs.find(b => b.dataset.f === k) || fs[0]; k = f.dataset.f;
       fs.forEach(b => b.setAttribute('aria-pressed', b === f));
       const vis = cards.filter(c => (c.hidden = k !== 'all' && !c.dataset.tags.split(' ').includes(k), !c.hidden));
-      vis.forEach((c, i) => { c.classList.remove('a', 'b', 'c'); c.classList.add(vis.length % 2 && i === vis.length - 1 ? 'c' : pat[i % 4]); });
       $('shown').textContent = k === 'all' ? `Showing all ${cards.length} projects` : `Showing ${vis.length} of ${cards.length} projects`;
       if (push) history.replaceState(null, '', k === 'all' ? location.pathname : '#' + k);
     };
@@ -169,7 +172,7 @@
 
     /* The AI brief and direct sending appear only when the server says they are ready */
     fetch('api/status').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(s => {
-      if (s.consult === true) { $('ai').hidden = false; $('pick').hidden = true; }
+      if (s.consult === true) { $('ai').hidden = false; }
       if (s.enquiry === true) { $('b-send').hidden = $('b-mailrow').hidden = false; $('b-open').classList.add('line'); }
     });
     $('idea').addEventListener('submit', async e => {

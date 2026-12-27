@@ -10,17 +10,17 @@ export const facts = {
   "Something else"
  ],
  "services": [
-  "Websites: Company sites and landing pages, designed from scratch and quick to load on a phone.",
-  "Online shops: A storefront, a product manager you update yourself, and card payments through Paystack or Stripe.",
-  "Web applications: Dashboards, customer portals, calculators and subscription products, with accounts and a database behind them.",
-  "AI agents: Assistants that answer customers, sort incoming work and handle repeat tasks across your tools.",
-  "Brand design: Logos, menus, brochures and rate cards from our design arm, Wafs Design."
+  "Websites: Fast, well-designed sites that earn trust before the first call.",
+  "Online shops: Shops you manage yourself, with payments through Paystack or Stripe.",
+  "Web applications: Dashboards, portals and calculators that replace repeated admin.",
+  "AI agents: Assistants that answer customers and handle repeat tasks.",
+  "Brand design: Logos, menus, brochures and rate cards from Wafs Design."
  ],
  "process": [
-  "Brief: You tell us what you need and who it is for.",
-  "Quote: You get a written quotation with the scope and the price.",
-  "Build: You follow progress on a live preview link and send changes.",
-  "Launch: We put it on your own domain and hand it over."
+  "Brief: Tell us what you need and who it is for.",
+  "Quote: Get the scope and price in writing.",
+  "Build: Follow progress on a live preview.",
+  "Launch: Go live on your own domain."
  ],
  "projects": [
   {

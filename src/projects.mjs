@@ -4,8 +4,8 @@
 // offline: true hides the website link without losing the address.
 export const projects = [
   {
-    slug: 'lagoslandcheck', name: 'LagosLandCheck', category: 'Property and AI', own: true, status: 'Wafs Tech product', tags: ['ai', 'app'],
-    ground: '#c9a961', ink: '#1a160c', url: 'https://lagoslandcheck.com', label: 'lagoslandcheck.com', phone: true, home: 'wide',
+    slug: 'lagoslandcheck', short: 'Check a plot of land in Lagos before you pay for it.', name: 'LagosLandCheck', category: 'Property and AI', own: true, status: 'Wafs Tech product', tags: ['ai', 'app'],
+    ground: '#c9a961', ink: '#1a160c', url: 'https://lagoslandcheck.com', label: 'lagoslandcheck.com', phone: true, home: true,
     intro: 'Helps buyers, including Nigerians abroad, check a plot of land in Lagos before they pay for it.',
     problem: 'Land in Lagos can carry a government acquisition, a flood risk or a court case that a buyer never hears about. For someone living abroad, finding out usually means trusting another person’s word.',
     built: ['A search that takes a Google Maps link, an address or GPS coordinates', 'Six checks run against one location', 'A plain-English verdict of clear, caution or critical', 'A paid PDF report the buyer can share with their lawyer'],
@@ -19,8 +19,8 @@ export const projects = [
     note: 'LagosLandCheck is a first screening. It does not replace a Land Registry search by a licensed lawyer.',
   },
   {
-    slug: 'shelovediamonds', name: 'SheLoveDiamonds', category: 'E-commerce', own: false, status: 'Client work, UK', tags: ['shop', 'ai'],
-    ground: '#e4d9c9', ink: '#1b1713', url: 'https://www.shelovediamonds.co.uk', label: 'shelovediamonds.co.uk', phone: true, home: 'left',
+    slug: 'shelovediamonds', short: 'An online shop for a London jewellery brand.', name: 'SheLoveDiamonds', category: 'E-commerce', own: false, status: 'Client work, UK', tags: ['shop', 'ai'],
+    ground: '#e4d9c9', ink: '#1b1713', url: 'https://www.shelovediamonds.co.uk', label: 'shelovediamonds.co.uk', phone: true, home: true,
     intro: 'An online shop for a lab-grown diamond jewellery brand in London.',
     problem: 'A jewellery brand needs a shop that looks as considered as its pieces, and that its owner can run without calling a developer for each new product.',
     built: ['A storefront with shop, product, bag and checkout pages', 'Products the owner manages herself', 'Card payments and order emails', 'A bulk order enquiry form and customer reviews', 'A private dashboard with AI tools for social posts, email replies and a content calendar'],
@@ -33,8 +33,8 @@ export const projects = [
     gallery: [['shelovediamonds-3', 'A product page, with gold tone and size'], ['shelovediamonds-2', 'The shop, with filters by type']],
   },
   {
-    slug: 'sunshoos-accounting', name: 'Sunshoos Accounting', category: 'Accountancy software', own: false, status: 'Client work, UK', tags: ['app', 'ai'],
-    ground: '#1d1828', ink: '#f4f1ea', home: 'type', diagram: true,
+    slug: 'sunshoos-accounting', short: 'AI-assisted software for a UK accountancy practice.', name: 'Sunshoos Accounting', category: 'Accountancy software', own: false, status: 'Client work, UK', tags: ['app', 'ai'],
+    ground: '#1d1828', ink: '#f4f1ea', home: true, diagram: true,
     intro: 'One platform for the daily work of a UK accountancy practice, with an AI agent built in.',
     problem: 'An accountancy practice handles many kinds of filing for each client. Much of the time goes on sorting bank transactions before any return can start.',
     built: ['Modules for VAT, corporation tax, payroll, self assessment, annual accounts, confirmation statements and company formation', 'A tool that turns a bank statement into a profit and loss account', 'A page where clients upload documents, and an inbox for the practice', 'Excel and PDF exports of the finished work'],
@@ -46,8 +46,8 @@ export const projects = [
     note: 'This is a private client system. We show how it works with diagrams, and no client data appears here.',
   },
   {
-    slug: 'sabi-detective', name: 'Sabi Detective', category: 'Game', own: true, status: 'Wafs Tech product', tags: ['app'],
-    ground: '#2a2136', ink: '#f3e7cf', url: 'https://sabi-dectective.vercel.app', label: 'Play Sabi Detective', phones: ['sabi-scene', 'sabi-question', 'sabi-suspects'], home: 'right',
+    slug: 'sabi-detective', short: 'A crime-solving game set in Nigeria.', name: 'Sabi Detective', category: 'Game', own: true, status: 'Wafs Tech product', tags: ['app'],
+    ground: '#2a2136', ink: '#f3e7cf', url: 'https://sabi-dectective.vercel.app', label: 'Play Sabi Detective', phones: ['sabi-scene', 'sabi-question', 'sabi-suspects'], home: true,
     intro: 'A crime game set in Nigeria. Search the scene, question suspects and make your accusation.',
     problem: 'We wanted a short game with crimes and characters Nigerians would recognise, playable on any phone.',
     built: ['Three playable cases with illustrated scenes, suspects and clues', 'A casebook that collects the evidence you find', 'Interrogations where you can confront a suspect with evidence', 'Player rank and progress across cases'],
@@ -60,7 +60,7 @@ export const projects = [
     gallery: [['sabi-scene', 'The scene'], ['sabi-evidence', 'Evidence found'], ['sabi-suspects', 'The suspects'], ['sabi-question', 'An interrogation']], tall: true,
   },
   {
-    slug: 'wafstax', name: 'WafsTax', category: 'Finance and AI', own: true, status: 'Wafs Tech product', tags: ['ai', 'app'],
+    slug: 'wafstax', short: 'A calculator and AI assistant for Nigerian tax.', name: 'WafsTax', category: 'Finance and AI', own: true, status: 'Wafs Tech product', tags: ['ai', 'app'],
     ground: '#0b7a50', ink: '#ffffff', url: 'https://wafstax.com', label: 'wafstax.com', offline: true, phone: true,
     intro: 'A tax calculator and AI assistant for the Nigeria Tax Act 2025.',
     problem: 'Nigeria has a new tax act, and workers, creators and small businesses need to know what they owe in language they can follow.',
@@ -74,7 +74,7 @@ export const projects = [
     gallery: [['wafstax-2', 'The calculator, with a sample salary'], ['wafstax-3', 'The filing guide'], ['wafstax-4', 'The deadline calendar']],
   },
   {
-    slug: 'vll-healthcare', name: 'VLL Healthcare', category: 'Healthcare website', own: false, status: 'Client work, UK', tags: ['web'],
+    slug: 'vll-healthcare', short: 'A website for a home care provider in London.', name: 'VLL Healthcare', category: 'Healthcare website', own: false, status: 'Client work, UK', tags: ['web'],
     ground: '#b9d5cb', ink: '#10261f', url: 'https://vllhealthcare.co.uk', label: 'vllhealthcare.co.uk', phone: true,
     intro: 'A website for a home care provider in London.',
     problem: 'Families looking for care need to see quickly what is on offer, who provides it and how to ask for help.',
@@ -87,7 +87,7 @@ export const projects = [
     gallery: [['vll-healthcare-3', 'The services page'], ['vll-healthcare-2', 'Introducing the care team']],
   },
   {
-    slug: 'fit-for-purpose', name: 'Fit For Purpose', category: 'Non-profit website', own: false, status: 'Non-profit, Nigeria', tags: ['web'],
+    slug: 'fit-for-purpose', short: 'One site for a wellness initiative and its fitness programme.', name: 'Fit For Purpose', category: 'Non-profit website', own: false, status: 'Non-profit, Nigeria', tags: ['web'],
     ground: '#8f1b14', ink: '#ffffff', url: 'https://burnitup-delta.vercel.app', label: 'View the site', phone: true, lead: '-2',
     intro: 'A wellness initiative and its fitness programme, BURN IT UP!, on one site with two identities.',
     problem: 'The organisation needed a calm home for its wider work, while its fitness community needed its own loud one.',
@@ -97,10 +97,10 @@ export const projects = [
     value: 'The team updates events and content once, in one place, and each audience sees the right brand.',
     flow: [['Edit', 'The team adds an event'], ['Tag', 'It belongs to a programme'], ['Publish', 'It shows in the right identity'], ['Join', 'People register for free']],
     tech: ['Next.js', 'Supabase', 'Vercel'], captions: 'The main site',
-    gallery: [['fit-for-purpose-2', 'The BURN IT UP! programme'], ['fit-for-purpose-3', 'Events, filtered by programme']],
+    gallery: [['fit-for-purpose-2', 'The BURN IT UP! programme'], ['fit-for-purpose-3', 'The volunteer page']],
   },
   {
-    slug: 'caring-souls', name: 'Caring Souls Foundation', category: 'Charity website', own: false, status: 'Charity, UK', tags: ['web'],
+    slug: 'caring-souls', short: 'A website for a Christian charity in England.', name: 'Caring Souls Foundation', category: 'Charity website', own: false, status: 'Charity, UK', tags: ['web'],
     ground: '#c9dfe2', ink: '#0c2a5b', url: 'https://caringsouls.org.uk', label: 'caringsouls.org.uk', phone: true,
     intro: 'A website for a registered Christian charity serving communities in England.',
     problem: 'A charity has to show who runs it, what it does and how to give or volunteer, clearly enough to be trusted.',
@@ -113,7 +113,7 @@ export const projects = [
     gallery: [['caring-souls-3', 'What the charity does'], ['caring-souls-2', 'The charity’s values']],
   },
   {
-    slug: 'naijatrack', name: 'NaijaTrack', category: 'Civic data', own: true, status: 'Wafs Tech product, in development', tags: ['app'],
+    slug: 'naijatrack', short: 'Shows what each Nigerian state receives every month.', name: 'NaijaTrack', category: 'Civic data', own: true, status: 'Wafs Tech product, in development', tags: ['app'],
     ground: '#efb427', ink: '#1a1503',
     intro: 'Shows what each Nigerian state and local government receives from the federal account every month.',
     problem: 'Federal allocations are shared out every month, but few people can see what reached their own area.',

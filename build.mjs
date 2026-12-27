@@ -1,11 +1,10 @@
 // Builds the static site from src/. No dependencies: node build.mjs
-// The contact address comes from the CONTACT_EMAIL environment variable.
+// The contact address is in src/content.mjs. CONTACT_EMAIL overrides it if set.
 import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 import { projects } from './src/projects.mjs';
 import { site, services, stack, steps, goals } from './src/content.mjs';
 
-const email = process.env.CONTACT_EMAIL || '';
-if (!email && process.env.VERCEL_ENV === 'production') throw new Error('Set CONTACT_EMAIL in the Vercel project settings before going live.');
+const email = process.env.CONTACT_EMAIL || site.email;
 
 const by = s => projects.find(p => p.slug === s);
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');

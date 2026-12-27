@@ -7,4 +7,4 @@ A static site with no dependencies.
 - `assets/`: styles, script, fonts and images.
 - `node build.mjs` writes `index.html`, `work/`, `sitemap.xml` and `robots.txt`.
 
-Set `CONTACT_EMAIL` in the Vercel project settings. A production build stops without it.
+To change the contact address, edit `src/content.mjs`.

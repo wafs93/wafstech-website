@@ -65,16 +65,17 @@ h1{font-size:clamp(27px,3.4vw,43px)}
 #work .in>p{margin:16px 0 0}
 .jobs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
 .jobs article{grid-column:span 5;padding:clamp(24px,4vw,56px);display:flex;flex-direction:column}
-.jobs article:nth-child(1),.jobs article:nth-child(4){grid-column:span 7}.jobs article:nth-child(5){grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:1fr auto auto auto 1fr;column-gap:40px}.jobs article:nth-child(5) h3{grid-row:2}.jobs article:nth-child(5) p{grid-row:3}.jobs article:nth-child(5) small{grid-row:4;margin:0}.jobs article:nth-child(5) canvas{grid-row:1/6;grid-column:1;margin:0}
+.jobs article:nth-child(1),.jobs article:nth-child(4){grid-column:span 7}.jobs article:nth-child(n+5){grid-column:span 4;padding:clamp(24px,3vw,40px)}.jobs article:nth-child(n+5) canvas{height:clamp(190px,18vw,230px)}.jobs article:nth-child(n+5) h3{font-size:clamp(19px,1.7vw,22px)}
+@media(max-width:900px){.jobs article:nth-child(n+5){grid-column:span 6}}
 .jobs canvas{height:clamp(220px,25vw,330px);margin-bottom:22px}
 .jobs h3{font-size:clamp(20px,2.3vw,30px)}
 .jobs p{margin:12px 0 18px}
 .jobs small{font-size:15px;font-weight:600;margin-top:auto}
 .jobs a{display:inline-flex;min-height:44px;align-items:center;text-underline-offset:5px;text-decoration-thickness:2px}
-@media(max-width:640px){.jobs article:nth-child(n){grid-column:1/-1;display:flex}.jobs article:nth-child(5) canvas{margin-bottom:22px}}
+@media(max-width:640px){.jobs article:nth-child(n){grid-column:1/-1}}
 </style>
 <main>
-<section id="work"><div class="in band" style="padding-bottom:clamp(32px,4vw,56px)"><h2>Five things we have built</h2><p>Two are our own products, two are for clients, and one opens up public data.</p></div>
+<section id="work"><div class="in band" style="padding-bottom:clamp(32px,4vw,56px)"><h2>What we have built</h2><p>Products of our own, work for clients and charities, and tools for the public.</p></div>
 <div class="jobs" id="jobs"></div></section>
 
 <style>
@@ -155,7 +156,12 @@ const SHAPES={
  land:['.....c.....','....ccc....','...ccccc...','..ccccccc..','...ppppp...','...ppwpp...','...ppwpp...'],
  gem:['...wtwtw...','..twtwtwt..','.ttttwtttt.','..tttwttt..','...ttwtt...','....twt....','.....w.....'],
  civic:['.........cc','......tt.cc','......tt.cc','...pp.tt.cc','...pp.tt.cc','ww.pp.tt.cc','ww.pp.tt.cc'],
-  acct:['wwwwwwwww','wtttttttw','wwwwwwwww','wppwppwcc','wwwwwwwcc','wppwppwcc','wwwwwwwcc'],
+  heart:['.cc...cc.','cccc.cccc','ccccccccc','.ccccccc.','..ccccc..','...ccc...','....c....'],
+ care:['...ttt...','...ttt...','ttttttttt','ttttttttt','ttttttttt','...ttt...','...ttt...'],
+ gym:['.pp.....pp.','ppp.....ppp','ppptttttppp','ppp.....ppp','.pp.....pp.'],
+ lens:['..www....','.wtttw...','.wtttw...','.wtttw...','..www....','.....cc..','......cc.'],
+ mail:['wwwwwwwww','wcwwwwwcw','wwcwwwcww','wwwcwcwww','wwwwcwwww','wwwwwwwww'],
+ acct:['wwwwwwwww','wtttttttw','wwwwwwwww','wppwppwcc','wwwwwwwcc','wppwppwcc','wwwwwwwcc'],
  tax:['tt.....w','tt....ww','.....ww.','....ww..','...ww...','..ww....','.ww...cc','.w....cc']
 };
 const JOBS=[
@@ -163,7 +169,12 @@ const JOBS=[
  {k:'gem',n:'SheLoveDiamonds',bg:'#ff7d5c',fg:'#1c0b4a',d:'An online shop for a luxury jewellery brand in London.',s:'Client work',u:'https://shelovediamonds.co.uk',ul:'shelovediamonds.co.uk'},
  {k:'tax',n:'WafsTax',bg:'#4a1fb8',fg:'#fff',d:'A calculator and AI assistant for the Nigeria Tax Act 2025.',s:'Our product',u:'https://wafstax.com',ul:'wafstax.com'},
  {k:'acct',n:'Sunshoos Accounting',bg:'#19d3bf',fg:'#1c0b4a',d:'A full platform for an accountancy practice, with an AI agent. It handles VAT returns, corporation tax, payroll, self assessment and company formation.',s:'Client work',map:{t:'d',p:'d'}},
- {k:'civic',n:'NaijaTrack',bg:'#d9c8ff',fg:'#1c0b4a',d:'Look up any local government area and see its federal allocations and who represents it.',s:'Civic project, in development',map:{p:'d',w:'w'}}
+ {k:'civic',n:'NaijaTrack',bg:'#d9c8ff',fg:'#1c0b4a',d:'Look up any local government area and see its federal allocations and who represents it.',s:'Civic project, in development',map:{p:'d'}},
+ {k:'care',n:'VLL Healthcare',bg:'#2b0f73',fg:'#fff',d:'A website for a care provider in London, with its domain and company email set up too.',s:'Client work',u:'https://vllhealthcare.co.uk',ul:'vllhealthcare.co.uk'},
+ {k:'gym',n:'Fit For Purpose',bg:'#ff7d5c',fg:'#1c0b4a',d:'The website of a not-for-profit wellness initiative and its fitness programme, BURN IT UP!',s:'Non-profit',map:{p:'d',t:'w'}},
+ {k:'heart',n:'Caring Souls Foundation',bg:'#4a1fb8',fg:'#fff',d:'A website for a registered charity in the UK.',s:'Charity',u:'https://caringsouls.org.uk',ul:'caringsouls.org.uk'},
+ {k:'lens',n:'Sabi Detective',bg:'#19d3bf',fg:'#1c0b4a',d:'A Nigerian crime game. Read the case, question suspects and make your accusation.',s:'Our product',u:'https://sabi-dectective.vercel.app',ul:'Play it',map:{t:'d'}},
+ {k:'mail',n:'CEO Finder',bg:'#d9c8ff',fg:'#1c0b4a',d:'Paste up to 400 business emails and AI reports who runs each company.',s:'AI tool'}
 ];
 const cells=(k,map={})=>{const r=SHAPES[k],h=r.length,w=r[0].length,o=[];
  r.forEach((row,j)=>[...row].forEach((c,i)=>{if(c!='.')for(const z of[-.5,.5])o.push({x:i-(w-1)/2,y:h-1-j,z,c:RGB[map[c]||c]})}));return o};
@@ -215,8 +226,8 @@ $('jobs').innerHTML=JOBS.map((j,i)=>`<article style="background:${j.bg};color:${
 JOBS.forEach((j,i)=>Vox($('job'+i),j.k,{map:j.map||(j.k=='gem'?{t:'d'}:{}),fit:13,ph:i*1.7}));
 
 const hero=Vox($('stage'),'w',{drag:true});
-const keys=['w',...JOBS.map(j=>j.k)];let now=0,auto=!still;
-$('pick').innerHTML=['Wafs Tech',...JOBS.map(j=>j.n)].map((n,i)=>`<button type="button" aria-pressed="${!i}">${n}</button>`).join('');
+const first=JOBS.slice(0,5),keys=['w',...first.map(j=>j.k)];let now=0,auto=!still;
+$('pick').innerHTML=['Wafs Tech',...first.map(j=>j.n)].map((n,i)=>`<button type="button" aria-pressed="${!i}">${n}</button>`).join('');
 const btns=[...$('pick').children];
 const show=i=>{now=i;hero.set(keys[i]);btns.forEach((b,j)=>b.setAttribute('aria-pressed',j==i))};
 btns.forEach((b,i)=>b.addEventListener('click',()=>{auto=false;show(i)}));
